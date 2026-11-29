@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email verification</title>
+</head>
+<body>
+  <main>
+    <h1>Verify an email address</h1>
+    <p>We check the address format and domain mail configuration, then send a one-time verification link.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p role="status" class="{{ category }}">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+    <form method="post" action="{{ url_for('request_verification') }}">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <button type="submit">Send verification link</button>
+    </form>
+  </main>
+</body>
+</html>
